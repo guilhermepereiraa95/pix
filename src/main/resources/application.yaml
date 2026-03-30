@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: pix
+  datasource:
+    url: jdbc:postgresql://localhost:5432/pix_db
+    username: user_pix
+    password: password_pix
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  sql:
+    init:
+      mode: always
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+  api-docs:
+    path: /api-docs
+    enabled: true
+
+logging:
+  pattern:
+    console: "%d{HH:mm:ss} [%thread] %-5level %logger{20} - %msg%n"
+  level:
+    root: INFO
+    com.backend.pix: INFO
+
+server:
+  port: 8081
